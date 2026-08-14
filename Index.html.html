@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Denny Car Parts | Premium Car Parts & Automotive Spare Parts</title>
+  <meta name="description" content="Shop premium car parts, genuine replacement parts, automotive spare parts and vehicle components at Denny Car Parts. Quality parts, competitive prices and trusted service.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #f0f0f0;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* sticky nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0d0d0d;
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid #2a2a2a;
+      padding: 12px 0;
+      transition: 0.2s;
+    }
+
+    .nav-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+    .logo span {
+      color: #e63946;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      color: #e63946;
+      border-bottom-color: #e63946;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: #1e1e1e;
+      border-radius: 40px;
+      padding: 4px 12px 4px 18px;
+      border: 1px solid #333;
+      transition: 0.2s;
+    }
+    .search-wrap:focus-within {
+      border-color: #e63946;
+      box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+    }
+    .search-wrap input {
+      background: transparent;
+      border: none;
+      padding: 10px 8px;
+      color: #fff;
+      font-size: 0.95rem;
+      min-width: 160px;
+      outline: none;
+    }
+    .search-wrap input::placeholder {
+      color: #aaa;
+    }
+    .search-wrap i {
+      color: #aaa;
+      font-size: 1rem;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: #f0f0f0;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn:hover {
+      color: #e63946;
+    }
+    .icon-btn span {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(135deg, #0b0b0b 0%, #1a1a1a 100%), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBkPSJNMjAgM2wxMCAxMC02IDZMMjAgM2wtMTAgMTAgNiA2eiIgZmlsbD0iIzJhMmEyYSIgb3BhY2l0eT0iMC4xIi8+PC9zdmc+');
+      background-blend-mode: overlay;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding: 40px 0;
+      border-bottom: 1px solid #2a2a2a;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(230,57,70,0.08) 0%, transparent 70%);
+      animation: pulseGlow 8s infinite alternate;
+    }
+    @keyframes pulseGlow {
+      0% { opacity: 0.3; transform: scale(1); }
+      100% { opacity: 0.8; transform: scale(1.2); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      color: #e63946;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      color: #ccc;
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: #e63946;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+    }
+    .btn-primary:hover {
+      background: #c62834;
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(230, 57, 70, 0.5);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #e63946;
+    }
+    .btn-secondary:hover {
+      background: #e63946;
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .section-sub {
+      color: #aaa;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    /* categories & products */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .category-card, .product-card {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px 16px 24px;
+      transition: 0.3s;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .category-card:hover, .product-card:hover {
+      transform: translateY(-8px);
+      border-color: #e63946;
+      box-shadow: 0 16px 40px rgba(230, 57, 70, 0.15);
+    }
+    .category-card img, .product-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      background: #111;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .category-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+    .category-card p {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .product-card .price {
+      font-weight: 700;
+      color: #e63946;
+      font-size: 1.2rem;
+      margin: 8px 0;
+    }
+    .product-card .rating {
+      color: #f5b342;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .product-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-small {
+      background: #2a2a2a;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 40px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid #333;
+    }
+    .btn-small:hover {
+      background: #e63946;
+      border-color: #e63946;
+    }
+    .btn-outline-small {
+      background: transparent;
+      border: 1px solid #555;
+      color: #ccc;
+    }
+    .btn-outline-small:hover {
+      background: #e63946;
+      border-color: #e63946;
+      color: #fff;
+    }
+
+    /* feedback & trust */
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .feedback-form {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 28px;
+      border: 1px solid #2a2a2a;
+    }
+    .feedback-form input, .feedback-form textarea, .feedback-form select {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 16px;
+      background: #0d0d0d;
+      border: 1px solid #333;
+      border-radius: 40px;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .feedback-form textarea {
+      border-radius: 20px;
+      min-height: 100px;
+    }
+    .feedback-form .btn-primary {
+      width: 100%;
+      justify-content: center;
+    }
+    .review-card {
+      background: #1a1a1a;
+      padding: 24px;
+      border-radius: 20px;
+      border-left: 6px solid #e63946;
+      margin-bottom: 20px;
+    }
+    .review-card .stars {
+      color: #f5b342;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 28px;
+      margin: 30px 0;
+    }
+    .trust-item {
+      background: #1a1a1a;
+      padding: 24px 12px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid #2a2a2a;
+      transition: 0.2s;
+    }
+    .trust-item:hover {
+      border-color: #e63946;
+    }
+    .trust-item i {
+      font-size: 2.4rem;
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    /* footer */
+    .footer {
+      background: #0b0b0b;
+      border-top: 1px solid #2a2a2a;
+      padding: 50px 0 30px;
+      margin-top: 50px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer h4 {
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+    .footer a {
+      display: block;
+      color: #aaa;
+      margin-bottom: 8px;
+      transition: 0.2s;
+    }
+    .footer a:hover {
+      color: #e63946;
+    }
+    .socials i {
+      font-size: 1.6rem;
+      margin-right: 16px;
+      color: #ccc;
+      transition: 0.2s;
+    }
+    .socials i:hover {
+      color: #e63946;
+    }
+
+    /* back to top */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #e63946;
+      border: none;
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(230,57,70,0.4);
+      transition: 0.3s;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #backToTop.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #backToTop:hover {
+      transform: scale(1.1);
+    }
+
+    /* responsive */
+    @media (max-width: 1024px) {
+      .feedback-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .nav-right .search-wrap { min-width: 140px; }
+      .hero h1 { font-size: 2.8rem; }
+    }
+    @media (max-width: 600px) {
+      .nav-flex { flex-wrap: wrap; }
+      .nav-right { width: 100%; justify-content: space-between; }
+      .search-wrap { flex: 1; }
+      .search-wrap input { min-width: 100px; width: 100%; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* dummy image fallback */
+    .img-placeholder {
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 0.8rem;
+    }
+    /* mobile nav toggle */
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      background: #0d0d0d;
+      padding: 20px 0;
+      border-top: 1px solid #2a2a2a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- sticky nav -->
+  <nav class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">DENNY <span>CAR PARTS</span></div>
+      <button class="hamburger" id="hamburger" aria-label="menu"><i class="fas fa-bars"></i></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#feedback">Feedback</a>
+      </div>
+      <div class="nav-right">
+        <div class="search-wrap">
+          <input type="text" placeholder="Search by part name, car model...">
+          <i class="fas fa-search"></i>
+        </div>
+        <button class="icon-btn"><i class="fas fa-user"></i><span>Account</span></button>
+        <button class="icon-btn"><i class="fas fa-shopping-cart"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>POWER YOUR DRIVE <br>WITH THE <span>RIGHT PARTS.</span></h1>
+      <p>Premium-quality car parts, trusted performance, and everything your vehicle needs in one place.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary"><i class="fas fa-car"></i> SHOP CAR PARTS</button>
+        <button class="btn-secondary"><i class="fas fa-search"></i> FIND YOUR PART</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- categories -->
+  <section class="container" id="categories" style="margin-top: 60px;">
+    <h2 class="section-title">Car Parts <span style="color:#e63946;">Categories</span></h2>
+    <p class="section-sub">Explore premium components for every system</p>
+    <div class="grid-4">
+      <div class="category-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23222'/%3E%3Ctext x='20' y='80' fill='%23666' font-size='14'%3E🔧 Engine%3C/text%3E%3C/svg%3E" alt="Engine Parts"><h3>Engine Parts</h3><p>Pistons, belts, valves</p><button class="btn-small">Explore Parts</button></div>
+      <div class="category-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23222'/%3E%3Ctext x='20' y='80' fill='%23666' font-size='14'%3E🛞 Braking%3C/text%3E%3C/svg%3E" alt="Braking"><h3>Braking System</h3><p>Pads, rotors, calipers</p><button class="btn-small">Explore Parts</button></div>
+      <div class="category-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23222'/%3E%3Ctext x='20' y='80' fill='%23666' font-size='14'%3E🔋 Batteries%3C/text%3E%3C/svg%3E" alt="Batteries"><h3>Batteries</h3><p>Heavy-duty, lithium</p><button class="btn-small">Explore Parts</button></div>
+      <div class="category-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23222'/%3E%3Ctext x='20' y='80' fill='%23666' font-size='14'%3E💡 Lighting%3C/text%3E%3C/svg%3E" alt="Lighting"><h3>Lighting</h3><p>LED, headlights, bulbs</p><button class="btn-small">Explore Parts</button></div>
+    </div>
+  </section>
+
+  <!-- featured products -->
+  <section class="container" id="shop" style="margin-top: 60px;">
+    <h2 class="section-title">Featured <span style="color:#e63946;">Products</span></h2>
+    <p class="section-sub">High-performance parts for your vehicle</p>
+    <div class="grid-3">
+      <div class="product-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23222'/%3E%3Ctext x='20' y='80' fill='%23666' font-size='14'%3E🔧 Brake Pads%3C/text%3E%3C/svg%3E" alt="Brake Pads"><h4>Premium Brake Pads</h4><p>Ceramic, low dust</p><div class="price">$49.99</div><div class="rating">★★★★☆</div><div class="product-actions"><button class="btn-small">Add to Cart</button><button class="btn-small btn-outline-small">View Details</button></div></div>
+      <div class="product-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23222'/%3E%3Ctext x='20' y='80' fill='%23666' font-size='14'%3E🌬️ Air Filter%3C/text%3E%3C/svg%3E" alt="Air Filter"><h4>High-Performance Air Filter</h4><p>Washable, reusable</p><div class="price">$34.99</div><div class="rating">★★★★★</div><div class="product-actions"><button class="btn-small">Add to Cart</button><button class="btn-small btn-outline-small">View Details</button></div></div>
+      <div class="product-card"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23222'/%3E%3Ctext x='20' y='80' fill='%23666' font-size='14'%3E🔋 Battery%3C/text%3E%3C/svg%3E" alt="Battery"><h4>Heavy-Duty Car Battery</h4><p>AGM, 800 CCA</p><div class="price">$129.99</div><div class="rating">★★★★☆</div><div class="product-actions"><button class="btn-small">Add to Cart</button><button class="btn-small btn-outline-small">View Details</button></div></div>
+    </div>
+  </section>
+
+  <!-- trust -->
+  <section class="container" style="margin-top: 60px;">
+    <h2 class="section-title">WHY CHOOSE <span style="color:#e63946;">DENNY CAR PARTS?</span></h2>
+    <div class="trust-grid">
+      <div class="trust-item"><i class="fas fa-check-circle"></i><h4>Premium Quality</h4></div>
+      <div class="trust-item"><i class="fas fa-tags"></i><h4>Competitive Prices</h4></div>
+      <div class="trust-item"><i class="fas fa-truck"></i><h4>Fast Delivery</h4></div>
+      <div class="trust-item"><i class="fas fa-headset"></i><h4>Expert Support</h4></div>
+      <div class="trust-item"><i class="fas fa-thumbs-up"></i><h4>Trusted Service</h4></div>
+      <div class="trust-item"><i class="fas fa-boxes"></i><h4>Wide Selection</h4></div>
+    </div>
+  </section>
+
+  <!-- feedback & reviews -->
+  <section class="container" id="feedback" style="margin-top: 60px;">
+    <h2 class="section-title">Customer <span style="color:#e63946;">Feedback</span></h2>
+    <div class="feedback-grid">
+      <div class="feedback-form">
+        <h3>Share your experience</h3>
+        <input type="text" placeholder="Your name">
+        <input type="email" placeholder="Email address">
+        <select><option>⭐ 1 star</option><option>⭐⭐ 2 stars</option><option>⭐⭐⭐ 3 stars</option><option>⭐⭐⭐⭐ 4 stars</option><option selected>⭐⭐⭐⭐⭐ 5 stars</option></select>
+        <textarea placeholder="Write your review..."></textarea>
+        <button class="btn-primary">Submit Feedback</button>
+      </div>
+      <div>
+        <div class="review-card"><div class="stars">★★★★★</div><p>“Excellent quality and fast service. I found exactly the part I needed.”</p><span style="color:#aaa;">— Verified Customer</span></div>
+        <div class="review-card"><div class="stars">★★★★☆</div><p>“Great prices and fast shipping. Will buy again.”</p><span style="color:#aaa;">— Mike R.</span></div>
+        <div class="review-card"><div class="stars">★★★★★</div><p>“Trusted auto parts store. Genuine replacement parts.”</p><span style="color:#aaa;">— Sarah K.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><h3 style="font-size:1.8rem;">DENNY <span style="color:#e63946;">CAR PARTS</span></h3><p style="color:#aaa; margin:12px 0;">Your trusted destination for quality automotive parts and reliable vehicle solutions.</p><div class="socials"><i class="fab fa-facebook"></i><i class="fab fa-instagram"></i><i class="fab fa-twitter"></i><i class="fab fa-youtube"></i></div></div>
+      <div><h4>Quick Links</h4><a href="#">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#">About Us</a><a href="#contact">Contact</a></div>
+      <div><h4>Account</h4><a href="#">My Account</a><a href="#">Orders</a><a href="#">Wishlist</a><a href="#">Addresses</a></div>
+      <div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a><a href="#">Feedback</a></div>
+    </div>
+    <div style="border-top:1px solid #222; margin-top:30px; padding-top:20px; text-align:center; color:#666; font-size:0.9rem;">© 2026 Denny Car Parts. Premium car parts online.</div>
+  </footer>
+
+  <!-- back to top -->
+  <button id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    // hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // back to top
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) backBtn.classList.add('visible');
+      else backBtn.classList.remove('visible');
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // account, cart, search alerts (demo)
+    document.querySelectorAll('.icon-btn, .btn-primary, .btn-secondary, .btn-small').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (btn.classList.contains('btn-primary') || btn.classList.contains('btn-secondary') || btn.classList.contains('btn-small') || btn.classList.contains('icon-btn')) {
+          if (!btn.closest('.search-wrap') && !btn.closest('.hamburger')) {
+            e.preventDefault();
+            alert('🛠️ This is a demo interface. Functionality is simulated.');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
